@@ -54,7 +54,8 @@ final class DownloadManager: NSObject, ObservableObject {
             } catch {
                 await MainActor.run {
                     self?.active.removeValue(forKey: song.id)
-                    self?.lastError = "No se pudo descargar \"\(song.title)\"."
+                    self?.activeList.removeAll(where: { $0.id == song.id })
+                    self?.lastError = "No se pudo descargar \"\(song.title)\". \(error.localizedDescription)"
                 }
             }
         }
@@ -132,7 +133,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
         let nsError = error as NSError
         if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled { return }
         clearPending(id)
-        lastError = "No se pudo descargar. Revisa tu conexion."
+        lastError = "No se pudo descargar. \(nsError.localizedDescription)"
     }
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
