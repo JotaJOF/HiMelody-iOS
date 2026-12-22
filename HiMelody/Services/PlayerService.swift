@@ -132,7 +132,7 @@ final class PlayerService: ObservableObject {
                 if Task.isCancelled { return }
                 self.isLoading = false
                 self.isPlaying = false
-                self.errorMessage = "No se pudo reproducir \"\(song.title)\"."
+                self.errorMessage = "No se pudo reproducir \"\(song.title)\". \(error.localizedDescription)"
             }
         }
     }
@@ -189,7 +189,8 @@ final class PlayerService: ObservableObject {
                         guard let self else { return }
                         self.isLoading = false
                         self.isPlaying = false
-                        self.errorMessage = "No se pudo reproducir \"\(song.title)\"."
+                        let detail = item.error?.localizedDescription ?? "Error de audio."
+                        self.errorMessage = "No se pudo reproducir \"\(song.title)\". \(detail)"
                     }
                 }
             }
